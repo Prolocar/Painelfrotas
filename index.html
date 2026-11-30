@@ -168,7 +168,7 @@ body.tv main .chip.na small.tk,body.tv main .chip.mir small.tk{font-size:.9em}
 <div class="bar"><input id="q" placeholder="Buscar frota…"><button class="pri" id="add">+ Nova frota</button><button id="rl">Resetar disposição</button><button id="tvb">Modo TV</button><button id="exp">Exportar backup</button><div class="leg" id="leg"></div></div>
 <main id="board"></main><div id="fsh">Toque / pressione OK para tela cheia</div>
 <div class="foot" id="st">Conectando…</div>
-<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 10 · 30/11</div>
+<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 11 · 30/11</div>
 <div class="mb" id="mb"><div class="md"><h2 id="mt">Frota</h2><div class="g">
 <label>Número da frota<input id="fc"></label><label>Tipo<select id="ft"><option value="guindaste">Guindaste</option><option value="ormig">Ormig</option><option value="guindauto">Guindauto</option><option value="empilhadeira">Empilhadeira</option><option value="cavalo">Cavalo</option></select></label>
 <label>Local<select id="fl"></select></label><label>Classificação<select id="fk"><option value="">Habitual</option><option value="R">Reserva</option><option value="E">Eventual</option></select></label>
@@ -294,6 +294,8 @@ function fit(){if(!document.body.classList.contains("tv"))return;
   let lo=best.fs,hi=hi0;apply(R,lo);if(bad())continue;
   for(let k=0;k<9;k++){const mid=(lo+hi)/2;apply(R,mid);bad()?hi=mid:lo=mid}
   if(lo>best.fs)best={R,fs:lo}}
+ /* v11: se nada coube (fs ficou no piso de 3px), varre de cima p/ baixo e nunca deixa a fonte minúscula */
+ if(best.fs<=3){const R=999,nd=need(R),h0=Math.min(cap,Math.max(8,(avail-ovh.reduce((a,b)=>a+b,0))/nd.reduce((a,b)=>a+b,0)*.99));let f=h0,ok=0;for(let k=0;k<25;k++){apply(R,f);if(!bad()){ok=1;break}f*=.92}best={R,fs:ok?f:Math.max(8,h0*.5)}}
  fitC={sig,R:best.R,fs:best.fs};done(best.R,best.fs)}
 const _r=render;render=function(){_r();fit()};
 addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitC=null;fit()});setTimeout(()=>{fitC=null;fit()},1500);$("tvb").onclick=()=>{location.search="?tv=1"};
