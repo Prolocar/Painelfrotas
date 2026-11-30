@@ -142,19 +142,34 @@ body.tv,body.tv *{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegi
 .lane{border-style:solid}
 /* v13: Usina/Porto - Eventual: fichas com a mesma largura das demais */
 body.tv .lane[data-l$="Eventual"] .tg{flex:0 0 8.6em!important;width:8.6em!important;max-width:100%}
+
+/* ===== v10 (30/11): impacto / espelho — fundo escuro com destaque âmbar (equipamento) e violeta (operador), sem vermelho+branco ===== */
+.chip.na,.chip.mir,.chip.cor.mir,.chip.na.late,.chip.mir.late{background:#8a1426;border:1px solid #ff6b7a;border-left:6px solid var(--t);box-shadow:none}
+.chip.na.late,.chip.mir.late{background:#b3122a;border-top-color:#ff8a96;border-right-color:#ff8a96;border-bottom-color:#ff8a96}
+body main .chip.na small.imp,body main .chip.mir small.imp{display:inline-block;width:fit-content;max-width:100%;margin-top:.15em;padding:.08em .5em;border-radius:.35em;font-size:.68em;font-weight:900;letter-spacing:.4px;text-transform:uppercase;line-height:1.2;background:#f5b83d;color:#1d1400}
+body main .chip.na small.impo{background:#ddd6fe;color:#1e1245}
+body main .chip.mir small.imp{background:#fbbf24;color:#1d1400}
+body main .chip.na small.rs,body main .chip.mir small.rs{color:#fff3b0;font-weight:800}
+body main .chip.mir small.dt{color:#ffe08a;font-weight:700}
+body main .chip.mir small.aw{color:#fde047;font-weight:800}
+body main .chip.mir small.tk{color:#fff;font-weight:800}
+body main .chip.mir.late small.tk{color:#ffd27f}
+body main .chip.na small.dt{color:#ffe08a;font-weight:700}
+body main .chip.na small.tk{color:#fff;font-weight:800}
+body main .chip.na.late small.tk{color:#ffd27f}
 </style></head><body>
 <script>if(new URLSearchParams(location.search).get("tv")==="1")document.body.classList.add("tv")</script>
 <header><h1>Programação de Equipamentos</h1><div class="clock" id="clock"></div><div class="clock" id="ver" style="font-size:11px;opacity:.55">versão 7 · 09/10</div><div class="kpis" id="kpis"></div></header>
 <div class="bar"><input id="q" placeholder="Buscar frota…"><button class="pri" id="add">+ Nova frota</button><button id="rl">Resetar disposição</button><button id="tvb">Modo TV</button><button id="exp">Exportar backup</button><div class="leg" id="leg"></div></div>
 <main id="board"></main><div id="fsh">Toque / pressione OK para tela cheia</div>
 <div class="foot" id="st">Conectando…</div>
-<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 9 · 24/11</div>
+<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 10 · 30/11</div>
 <div class="mb" id="mb"><div class="md"><h2 id="mt">Frota</h2><div class="g">
 <label>Número da frota<input id="fc"></label><label>Tipo<select id="ft"><option value="guindaste">Guindaste</option><option value="ormig">Ormig</option><option value="guindauto">Guindauto</option><option value="empilhadeira">Empilhadeira</option><option value="cavalo">Cavalo</option></select></label>
 <label>Local<select id="fl"></select></label><label>Classificação<select id="fk"><option value="">Habitual</option><option value="R">Reserva</option><option value="E">Eventual</option></select></label>
-<label class="f ck"><input id="fna" type="checkbox">Não atendimento (fica no posto e cria espelho na Manutenção)</label><label class="f" id="fmlw" style="display:none">Local da manutenção (espelho)<select id="fml"><option value="">Somente não atendimento (sem espelho)</option><option value="Manutenção - Vale">Manutenção - Vale</option><option value="Manutenção - Filial">Manutenção - Filial</option></select></label><label class="f">Vencimento do MEV (nova data)<input id="fm" type="date"></label><label class="f ck"><input id="fmx" type="checkbox">MEV vencido (sem data)</label><div class="f"><button type="button" id="fmc">Remover MEV / limpar data</button></div>
-<label class="f">Motivo da corretiva<textarea id="fr" rows="2"></textarea></label>
-<label>Início da corretiva<input id="fs" type="datetime-local"></label><label>Previsão de liberação<input id="fe" type="datetime-local"></label><div class="f"><button type="button" id="fw">Aguardando previsão</button></div></div>
+<label class="f ck"><input id="fna" type="checkbox">Gera impacto (não atendimento no posto)</label><label class="f" id="fntw" style="display:none">Motivo do impacto<select id="fnt"><option value="eq">Equipamento em corretiva (vai para a Manutenção)</option><option value="op">Indisponibilidade de operador (somente impacto, não vai para a Manutenção)</option></select></label><label class="f" id="fmlw" style="display:none">Local da manutenção (espelho)<select id="fml"><option value="Manutenção - Vale">Manutenção - Vale</option><option value="Manutenção - Filial">Manutenção - Filial</option></select></label><label class="f">Vencimento do MEV (nova data)<input id="fm" type="date"></label><label class="f ck"><input id="fmx" type="checkbox">MEV vencido (sem data)</label><div class="f"><button type="button" id="fmc">Remover MEV / limpar data</button></div>
+<label class="f" id="frw"><span id="frt">Motivo da corretiva</span><textarea id="fr" rows="2"></textarea></label>
+<label id="fsw"><span id="fst">Início da corretiva</span><input id="fs" type="datetime-local"></label><label id="few"><span id="fet">Previsão de liberação</span><input id="fe" type="datetime-local"></label><div class="f" id="fww"><button type="button" id="fw">Aguardando previsão</button></div></div>
 <div class="tm" id="tm">—</div>
 <div class="act"><div><button class="dng" id="fx">Fechar corretiva</button> <button class="dng" id="fd">Excluir</button></div><div><button id="fc2">Cancelar</button> <button class="pri" id="fv">Salvar</button></div></div></div></div>
 <script>
@@ -179,6 +194,7 @@ const nat=(a,b)=>{const x=a.split("/").map(Number),y=b.split("/").map(Number);re
 const find=id=>{for(const n of NAMES){const i=data[n].findIndex(x=>x.id===id);if(i>=0)return{n,i,x:data[n][i]}}};
 const delMirror=id=>NAMES.forEach(n=>{data[n]=data[n].filter(y=>y.mirrorOf!==id)}),getMirror=id=>NAMES.flatMap(n=>data[n]).find(y=>y.mirrorOf===id);
 const heal=()=>{let ch=false;NAMES.forEach(n=>data[n].forEach(x=>{const c=x.corrective;if(c&&!x.mirrorOf&&!x.na&&c.reason==="Não atendimento"&&!c.start&&!c.end){delete x.corrective;ch=true}}));return ch};
+const naT=x=>x.naType||(getMirror(x.id)?"eq":"op");/* tipo do impacto: eq = equipamento em corretiva (espelho na Manutenção) · op = operador indisponível (só impacto) */
 const mevSt=m=>{if(!m)return"";const t=new Date();t.setHours(0,0,0,0);const d=Math.round((new Date(m+"T00:00:00")-t)/864e5);return d<0?"over":d<=2?"soon":""};
 const fd=m=>m?m.split("-").reverse().join("/"):"";
 const fdt=v=>v?new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
@@ -193,8 +209,8 @@ function render(){
  $("leg").innerHTML=ORDER.map(t=>`<div class="lg ${filt.has(t)?"off":""}" data-t="${t}"><i style="background:var(${TYPES[t][1]})"></i>${TYPES[t][0]} ${pg.filter(x=>x.cat===t&&!x.mirrorOf).length}${er(t)}</div>`).join("");
  $("board").innerHTML=SECS.map((s,i)=>`<section class="col c${i}"><div class="ct">${s.t}<em>${s.l.reduce((a,n)=>a+data[n].length,0)}</em></div><div class="lanes" style="--n:${s.n||1}">${s.l.map(n=>{
   const list=data[n].filter(x=>!filt.has(x.cat)&&(!q||x.code.toLowerCase().includes(q))).sort((a,b)=>ORDER.indexOf(a.cat)-ORDER.indexOf(b.cat)||nat(a.code,b.code));
-  return`<div class="lane${list.length?"":" vz"}" data-l="${esc(n)}"><div class="lh" draggable="true" data-lane="${esc(n)}" title="Arraste para mover este quadro"><span>⠿ ${esc(LBL(n))}</span>${(()=>{const k=data[n].filter(x=>x.na).length;return k?`<span><b style="color:#fca5a5">-${k}</b>/${data[n].length}</span>`:`<span>${data[n].length}</span>`})()}</div><div class="chips">${list.length?ORDER.filter(t=>list.some(x=>x.cat===t)).map(t=>`<div class="tg" style="--t:var(${TYPES[t][1]})"><div class="th"><span>${TYPES[t][0]}</span><span>${(()=>{const L=list.filter(x=>x.cat===t),e=L.filter(x=>x.kind==="E").length,r=L.filter(x=>x.kind==="R").length;return L.length+(i!==3?(e?` <b class="ke">E${e}</b>`:"")+(r?` <b class="kr">R${r}</b>`:""):"")})()}</span></div><div class="cl">${list.filter(x=>x.cat===t).map(x=>{const ms=mevSt(x.mev);
-   return`<div class="chip ${x.corrective?"cor":""} ${x.na?"na":""} ${x.mirrorOf?"mir":""} ${x.corrective&&x.corrective.end&&new Date(x.corrective.end)<Date.now()?"late":""} ${ms==="soon"?"soon":ms==="over"?"over-due":""}" style="--t:var(${(TYPES[x.cat]||TYPES.guindaste)[1]})" draggable="true" data-id="${esc(x.id)}">${esc(x.code)}${x.na?`<small class="nat">NÃO ATENDIMENTO${getMirror(x.id)?" · em manutenção":""}</small>`:""}${x.mirrorOf?`<small class="mt2">Não atendimento${(find(x.mirrorOf)||{}).n?" · "+esc(find(x.mirrorOf).n):""}</small>`:""}${x.kind&&!(x.kind==="E"&&/Eventual$/.test(n))?`<small class="kd kd${esc(x.kind)}">${esc(KL[x.kind]||x.kind)}</small>`:""}${x.mev?`<small>MEV ${fd(x.mev)}${ms==="over"?" · VENCIDO":ms==="soon"?" · vence":""}</small>`:""}${x.mevExpired&&!x.mev?`<small>MEV vencido</small>`:""}${x.corrective?`<small class="rs">${esc(nr(x.corrective.reason||"Corretiva"))}</small>${x.corrective.start?`<small class="dt">Início da corretiva: ${fdt(x.corrective.start)}</small>`:""}${x.corrective.aw?`<small class="aw">Previsão de liberação: Aguardando previsão</small>`:x.corrective.end?`<small class="dt">Previsão de liberação: ${fdt(x.corrective.end)}</small><small class="tk" data-e="${esc(x.corrective.end)}">${cd(x.corrective.end)}</small>`:""}`:""}</div>`}).join("")}</div></div>`).join(""):'<span class="empty">vazio</span>'}</div></div>`}).join("")}</div></section>`).join("");
+  return`<div class="lane${list.length?"":" vz"}" data-l="${esc(n)}"><div class="lh" draggable="true" data-lane="${esc(n)}" title="Arraste para mover este quadro"><span>⠿ ${esc(LBL(n))}</span>${(()=>{const k=data[n].filter(x=>x.na).length;return k?`<span><b style="color:#fbbf24">-${k}</b>/${data[n].length}</span>`:`<span>${data[n].length}</span>`})()}</div><div class="chips">${list.length?ORDER.filter(t=>list.some(x=>x.cat===t)).map(t=>`<div class="tg" style="--t:var(${TYPES[t][1]})"><div class="th"><span>${TYPES[t][0]}</span><span>${(()=>{const L=list.filter(x=>x.cat===t),e=L.filter(x=>x.kind==="E").length,r=L.filter(x=>x.kind==="R").length;return L.length+(i!==3?(e?` <b class="ke">E${e}</b>`:"")+(r?` <b class="kr">R${r}</b>`:""):"")})()}</span></div><div class="cl">${list.filter(x=>x.cat===t).map(x=>{const ms=mevSt(x.mev);
+   return`<div class="chip ${x.corrective?"cor":""} ${x.na?"na":""} ${x.na&&naT(x)==="op"?"op":""} ${x.mirrorOf?"mir":""} ${x.corrective&&x.corrective.end&&new Date(x.corrective.end)<Date.now()?"late":""} ${ms==="soon"?"soon":ms==="over"?"over-due":""}" style="--t:var(${(TYPES[x.cat]||TYPES.guindaste)[1]})" draggable="true" data-id="${esc(x.id)}">${esc(x.code)}${x.na?`<small class="imp ${naT(x)==="op"?"impo":"impe"}">${naT(x)==="op"?"Sem operador":"Impacto"}</small>${naT(x)==="op"&&x.naInfo&&x.naInfo!=="Corretiva"?`<small class="rs">${esc(x.naInfo)}</small>`:""}${naT(x)==="op"&&x.naStart?`<small class="dt">Início do impacto: ${fdt(x.naStart)}</small>`:""}${naT(x)==="op"?(x.naAw?`<small class="dt">Retorno: aguardando previsão</small>`:x.naEnd?`<small class="dt">Previsão de retorno: ${fdt(x.naEnd)}</small><small class="tk" data-e="${esc(x.naEnd)}">${cd(x.naEnd)}</small>`:""):""}`:""}${x.mirrorOf?`<small class="imp impm" title="${esc((find(x.mirrorOf)||{}).n||"")}">Espelho</small>`:""}${x.kind&&!(x.kind==="E"&&/Eventual$/.test(n))?`<small class="kd kd${esc(x.kind)}">${esc(KL[x.kind]||x.kind)}</small>`:""}${x.mev?`<small>MEV ${fd(x.mev)}${ms==="over"?" · VENCIDO":ms==="soon"?" · vence":""}</small>`:""}${x.mevExpired&&!x.mev?`<small>MEV vencido</small>`:""}${x.corrective?`<small class="rs">${esc(nr(x.corrective.reason||"Corretiva"))}</small>${x.corrective.start?`<small class="dt">Início da corretiva: ${fdt(x.corrective.start)}</small>`:""}${x.corrective.aw?`<small class="aw">Previsão de liberação: Aguardando previsão</small>`:x.corrective.end?`<small class="dt">Previsão de liberação: ${fdt(x.corrective.end)}</small><small class="tk" data-e="${esc(x.corrective.end)}">${cd(x.corrective.end)}</small>`:""}`:""}</div>`}).join("")}</div></div>`).join(""):'<span class="empty">vazio</span>'}</div></div>`}).join("")}</div></section>`).join("");
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}if(ready){clearTimeout(tmr);tmr=setTimeout(push,350)}render()}
 /* nuvem (mesma tabela do painel anterior) */
@@ -213,30 +229,31 @@ B.addEventListener("drop",e=>{if(dl){e.preventDefault();const tl=e.target.closes
  const ci=[...B.children].indexOf(col);SECS.forEach(s=>s.l=s.l.filter(n=>n!==dl));
  if(tl){const r=tl.getBoundingClientRect(),i=SECS[ci].l.indexOf(tl.dataset.l);SECS[ci].l.splice(e.clientY>r.top+r.height/2?i+1:i,0,dl)}else SECS[ci].l.push(dl);
  dl=null;return saveLayout()}
-const l=e.target.closest(".lane");if(!l||!drag)return;e.preventDefault();const f=find(drag);if(f&&f.n!==l.dataset.l&&!(f.x.mirrorOf&&!l.dataset.l.startsWith("Manutenção"))){const[x]=data[f.n].splice(f.i,1);delete x.mevExpired;data[l.dataset.l].push(x);if(x.na&&l.dataset.l.startsWith("Manutenção")){delete x.na;delMirror(x.id)}save()}drag=null});
+const l=e.target.closest(".lane");if(!l||!drag)return;e.preventDefault();const f=find(drag);if(f&&f.n!==l.dataset.l&&!(f.x.mirrorOf&&!l.dataset.l.startsWith("Manutenção"))){const[x]=data[f.n].splice(f.i,1);delete x.mevExpired;data[l.dataset.l].push(x);if(x.na&&l.dataset.l.startsWith("Manutenção")){delete x.na;delete x.naType;delete x.naInfo;delete x.naStart;delete x.naEnd;delete x.naAw;delMirror(x.id)}save()}drag=null});
 B.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)openM(c.dataset.id)});
 $("leg").addEventListener("click",e=>{const g=e.target.closest(".lg");if(!g)return;filt.has(g.dataset.t)?filt.delete(g.dataset.t):filt.add(g.dataset.t);render()});
 $("q").oninput=render;$("rl").onclick=()=>{try{localStorage.removeItem(LK)}catch(e){}location.reload()};
 $("fl").innerHTML=NAMES.map(n=>`<option value="${n}">${LBL(n)}</option>`).join("");
 const tl=v=>{if(!v)return"";const d=new Date(v);return isNaN(d)?"":new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
-function openM(id){let f=id?find(id):null;if(f&&f.x.mirrorOf&&find(f.x.mirrorOf))return openM(f.x.mirrorOf);editing=id;const x=f?f.x:{},mr=f&&x.na?getMirror(x.id):null,c=x.corrective||(mr&&mr.corrective)||{};$("fna").checked=!!x.na;{const ml=mr?NAMES.find(n=>data[n].includes(mr)):null;$("fml").value=x.na?(ml||""):MN;$("fmlw").style.display=x.na?"":"none"}
+function openM(id){let f=id?find(id):null;if(f&&f.x.mirrorOf&&find(f.x.mirrorOf))return openM(f.x.mirrorOf);editing=id;const x=f?f.x:{},mr=f&&x.na?getMirror(x.id):null,c=x.corrective||(mr&&mr.corrective)||{};$("fna").checked=!!x.na;{const ml=mr?NAMES.find(n=>data[n].includes(mr)):null;$("fml").value=ml||MN;$("fnt").value=x.na?naT(x):"eq"}
  $("mt").textContent=f?"Frota "+x.code:"Nova frota";$("fc").value=x.code||"";$("fc").disabled=!!f;$("ft").value=x.cat||"guindaste";
- $("fl").value=f?f.n:"Disponível";$("fk").value=x.kind||"";$("fm").value=x.mev||"";$("fmx").checked=!!x.mevExpired&&!x.mev;$("fr").value=c.reason==="Não atendimento"?"":(c.reason||"");$("fs").value=tl(c.start);$("fe").value=tl(c.end);setAw(!!c.aw);
- $("fx").style.display=$("fd").style.display=f?"":"none";$("mb").classList.add("open");tick()}
+ $("fl").value=f?f.n:"Disponível";$("fk").value=x.kind||"";$("fm").value=x.mev||"";$("fmx").checked=!!x.mevExpired&&!x.mev;$("fr").value=(x.na&&naT(x)==="op")?(x.naInfo&&x.naInfo!=="Corretiva"?x.naInfo:""):(c.reason==="Não atendimento"?"":(c.reason||""));$("fs").value=tl((x.na&&naT(x)==="op")?x.naStart:c.start);if(x.na&&naT(x)==="op"){$("fe").value=tl(x.naEnd);setAw(!!x.naAw)}else{$("fe").value=tl(c.end);setAw(!!c.aw)}
+ $("fx").style.display=$("fd").style.display=f?"":"none";syncNa();$("mb").classList.add("open");tick()}
 const closeM=()=>{$("mb").classList.remove("open");editing=null};
 $("add").onclick=()=>openM(null);$("fc2").onclick=closeM;$("mb").onclick=e=>{if(e.target===$("mb"))closeM()};
-$("fna").onchange=()=>{$("fmlw").style.display=$("fna").checked?"":"none"};
+function syncNa(){const on=$("fna").checked,op=on&&$("fnt").value==="op",d=op?"none":"";$("fntw").style.display=on?"":"none";$("fmlw").style.display=on&&!op?"":"none";$("frt").textContent=op?"Observação do impacto (ex.: operador faltou)":"Motivo da corretiva";$("fst").textContent=op?"Início do impacto":"Início da corretiva";$("fx").style.display=(op||editing===null)?"none":"";$("fet").textContent=op?"Previsão de retorno do operador":"Previsão de liberação"}
+$("fna").onchange=$("fnt").onchange=syncNa;
 $("fv").onclick=()=>{let x,f=editing?find(editing):null;
  if(f)x=f.x;else{const code=$("fc").value.trim();if(!code)return $("fc").focus();x={id:"n-"+Date.now()+"-"+code,code,cat:$("ft").value}}
  if(f)x.cat=$("ft").value;x.kind=$("fk").value||undefined;x.mev=$("fm").value||undefined;if(x.mev||!$("fmx").checked)delete x.mevExpired;else x.mevExpired=true;
- const r=$("fr").value.trim(),s=$("fs").value,e=aw?"":$("fe").value;const na=$("fna").checked&&!$("fl").value.startsWith("Manutenção"),corr=(r||s||e||aw||na)?{reason:r||(na?"Não atendimento":""),start:s,end:e,...(aw?{aw:true}:{})}:undefined;delMirror(x.id);if(na){x.na=true;x.corrective=undefined;}else{delete x.na;x.corrective=corr}
+ const r=$("fr").value.trim(),s=$("fs").value,e=aw?"":$("fe").value;const na=$("fna").checked&&!$("fl").value.startsWith("Manutenção"),nt=$("fnt").value==="op"?"op":"eq",corr=(r||s||e||aw||na)?{reason:r||(na?"Corretiva":""),start:s,end:e,...(aw?{aw:true}:{})}:undefined;delMirror(x.id);if(na){x.na=true;x.naType=nt;x.corrective=undefined;if(nt==="op"){if(r&&r!=="Corretiva"&&r!=="Não atendimento")x.naInfo=r;else delete x.naInfo;if(s)x.naStart=s;else delete x.naStart;if(e)x.naEnd=e;else delete x.naEnd;if(aw)x.naAw=true;else delete x.naAw}else{delete x.naInfo;delete x.naStart;delete x.naEnd;delete x.naAw}}else{delete x.na;delete x.naType;delete x.naInfo;delete x.naStart;delete x.naEnd;delete x.naAw;x.corrective=corr}
  if(!x.kind)delete x.kind;if(!x.mev)delete x.mev;if(!x.corrective)delete x.corrective;
  const to=$("fl").value,g=f?find(x.id):null;if(g){if(g.n!==to){data[g.n].splice(g.i,1);data[to].push(x)}}else data[to].push(x);
- if(na&&$("fml").value)data[$("fml").value].push({id:"m-"+x.id,code:x.code,cat:x.cat,mirrorOf:x.id,corrective:corr});closeM();save()};
+ if(na&&nt==="eq")data[$("fml").value||MN].push({id:"m-"+x.id,code:x.code,cat:x.cat,mirrorOf:x.id,corrective:corr});closeM();save()};
 $("fmc").onclick=()=>{$("fm").value="";$("fmx").checked=false};
 function setAw(v){aw=v;$("fw").classList.toggle("on",v);$("fw").textContent=v?"✓ Aguardando previsão (clique para remover)":"Aguardando previsão";$("fe").disabled=v;if(v)$("fe").value=""}
 $("fw").onclick=()=>{setAw(!aw);tick()};
-$("fx").onclick=()=>{const f=find(editing);if(f){delete f.x.corrective;const m=f.x.na&&getMirror(f.x.id);if(m)m.corrective={reason:"Não atendimento"};$("fr").value="";$("fs").value="";$("fe").value="";setAw(false);tick();save()}};
+$("fx").onclick=()=>{const f=find(editing);if(f){delete f.x.corrective;const m=f.x.na&&getMirror(f.x.id);if(m)m.corrective={reason:"Corretiva"};$("fr").value="";$("fs").value="";$("fe").value="";setAw(false);tick();save()}};
 $("fd").onclick=()=>{const f=find(editing);if(f&&confirm("Excluir a frota "+f.x.code+"?")){data[f.n].splice(f.i,1);delMirror(f.x.id);closeM();save()}};
 $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="backup-programacao-"+new Date().toISOString().slice(0,10)+".json";a.click()};
 function tick(){$("clock").textContent=new Date().toLocaleString("pt-BR",{weekday:"long",day:"2-digit",month:"long",hour:"2-digit",minute:"2-digit"});
@@ -308,12 +325,12 @@ render();tick();boot();
   const progAll=PL.reduce((a,n)=>a+real(n).length,0),prog=PL.reduce((a,n)=>a+real(n).filter(x=>!x.na).length,0);
   const disp=L("Disponível").length+L("Vistoria MEV").length;
   const man=L("Manutenção - Vale").length;
-  const na=all.filter(x=>x.na).length,cor=all.filter(x=>x.corrective).length,mev=all.filter(x=>mevSt(x.mev)||x.mevExpired).length;
+  const na=all.filter(x=>x.na).length,naE=all.filter(x=>x.na&&naT(x)!=="op").length,naO=na-naE,cor=all.filter(x=>x.corrective).length,mev=all.filter(x=>mevSt(x.mev)||x.mevExpired).length;
   const tot=all.filter(x=>!x.mirrorOf).length||1,pct=Math.round(prog/Math.max(1,prog+disp)*100);
   const C=[["Programados",prog,"de "+progAll+" na escala","#9fd08a",progAll?prog/progAll*100:0,0],
    ["Disponíveis",disp,pct+"% da frota ativa em campo","#d5e63a",disp/tot*100,0],
    ["Em manutenção",man,cor+" corretiva(s) em andamento","#ef4444",man/tot*100,cor>0],
-   ["Não atendimento",na,na?"posto sem equipamento":"tudo atendido","#ec4899",na/Math.max(1,progAll)*100,na>0],
+   ["Impactos",na,na?(naE+" equip. em corretiva · "+naO+" sem operador"):"tudo atendido","#f5b83d",na/Math.max(1,progAll)*100,na>0],
    ["MEV vencido / a vencer",mev,"vistoria requer atenção","#facc15",mev/tot*100,mev>0]];
   const mix=ORDER.map(t=>[t,PL.flatMap(n=>real(n)).filter(x=>x.cat===t&&!x.na).length]).filter(a=>a[1]);
   const html=C.map((c,i)=>`<div class="dc${c[5]?" al":""}" style="--c:${c[3]}"><small>${c[0]}</small><b data-k="${i}" data-v="${prev[i]||0}">${prev[i]||0}</b><i>${c[2]}</i><div class="pb"><u style="width:${Math.min(100,c[4]).toFixed(0)}%"></u></div></div>`).join("")
