@@ -25,7 +25,7 @@ main{font-size:var(--fs,14px);grid-template-rows:minmax(0,1fr);flex:1;display:gr
 .ct em{font-style:normal;background:#0a0f1c33;border-radius:20px;padding:0 10px}
 .c0 .ct{background:#d5e63a}.c1 .ct{background:#9fd08a}.c2 .ct{background:#ef4444;color:#fff}.c3 .ct{background:#22b94a;color:#fff}
 .lanes{flex:1;overflow:auto;padding:8px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px}
-.lane{min-width:0;border:1px dashed var(--line);border-radius:10px;padding:7px 8px 8px;transition:.15s}
+.lane{min-width:0;border:1px dashed var(--line);border-radius:10px;padding:7px 8px 8px;transition:background-color .15s,border-color .15s}
 .lane.over{background:#1a2748;border-color:#3b6cf6}
 .lh{font-size:.8em;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
 .chips{display:flex;gap:.4em;align-items:flex-start;min-height:22px}
@@ -49,7 +49,7 @@ body.tv .cl{display:block;column-count:var(--sc,1);column-gap:.4em;column-fill:b
 .empty{color:#3d4b6b;font-size:.8em}
 .foot{padding:4px 20px 8px;color:var(--mut);font-size:11px}
 .cred{padding:0 20px 8px;color:var(--mut);font-size:11px;text-align:left;opacity:.8}body.tv .cred{padding:0 16px 8px;font-size:clamp(10px,.8vw,14px)}
-body.tv{overflow:hidden;cursor:none;height:100vh}body.tv .lanes{overflow:hidden;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}body.tv main{grid-template-columns:minmax(0,1fr) minmax(0,3.6fr) minmax(0,1.3fr) minmax(0,1fr)}body.tv h1{font-size:clamp(22px,2.2vw,44px)}body.tv .clock{font-size:clamp(16px,1.5vw,30px)}body.tv .kpi b{font-size:clamp(26px,2.6vw,52px)}body.tv .kpi span{font-size:clamp(11px,.9vw,18px)}
+body.tv .lane,body.tv .col,body.tv .chip,body.tv .tg{transition:none!important}body.tv{overflow:hidden;cursor:none;height:100vh}body.tv .lanes{overflow:hidden;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}body.tv main{grid-template-columns:minmax(0,1fr) minmax(0,3.6fr) minmax(0,1.3fr) minmax(0,1fr)}body.tv h1{font-size:clamp(22px,2.2vw,44px)}body.tv .clock{font-size:clamp(16px,1.5vw,30px)}body.tv .kpi b{font-size:clamp(26px,2.6vw,52px)}body.tv .kpi span{font-size:clamp(11px,.9vw,18px)}
 body.tv .bar,body.tv .foot{display:none}body.tv .leg{margin-left:auto}body.tv .kpis{margin-left:0}body.tv .lg{cursor:none;font-size:clamp(11px,1vw,20px);padding:.3em .8em}
 body.tv header{padding:8px 16px}body.tv main{padding:8px 16px 12px}
 body.tv .c1 .lanes{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -286,7 +286,7 @@ function fit(){if(!document.body.classList.contains("tv"))return;
   const nd=need(R);m.style.setProperty("--fs",fs+"px");m.style.gridTemplateColumns=nd.map((x,i)=>"minmax(0,"+(x*fs+ovh[i]).toFixed(2)+"fr)").join(" ")};
  const bad=()=>[...m.querySelectorAll(".lanes")].some(l=>{const lb=l.getBoundingClientRect().bottom-4*TS;return l.scrollHeight>l.clientHeight+1||[...l.children].some(c=>c.getBoundingClientRect().bottom>lb)})||[...m.querySelectorAll(".chip")].some(e=>e.scrollWidth>e.clientWidth+1);
  const done=(R,fs)=>{m.style.setProperty("--vp","0em");fs*=.96;apply(R,fs);for(let k=0;k<30&&bad();k++){fs*=.97;apply(R,fs)}{let lo=0,hi=.75;const sv=v=>m.style.setProperty("--vp",v+"em");sv(hi);if(bad()){sv(0);for(let k=0;k<7;k++){const mid=(lo+hi)/2;sv(mid);bad()?hi=mid:lo=mid}sv(lo)}}$("mb").style.setProperty("--mfs",Math.min(40,Math.max(14,fs*1.1))+"px");return fs};
- m.style.setProperty("--vp","0em");const sig=m.innerHTML.length+"|"+VW+"x"+VH;
+ m.style.setProperty("--vp","0em");const sig=m.innerHTML.replace(/<small class="tk"[^>]*>[^<]*<\/small>/g,"").length+"|"+VW+"x"+VH;
  if(fitC&&fitC.sig===sig)return done(fitC.R,fitC.fs);
  const search=()=>{let best={R:999,fs:0};
  /* v11b: desce a partir do maior tamanho (fonte minúscula deixa colunas estreitas e piora o encaixe, então bisseção a partir do piso falha) */
@@ -349,7 +349,7 @@ render();tick();boot();
    +`<div class="dc mix" style="--c:#60a5fa"><small>Equipamentos programados por tipo</small><div class="sb">${mix.map(([t,n])=>`<span style="flex:${n};background:var(${TYPES[t][1]})" title="${TYPES[t][0]} ${n}"></span>`).join("")}</div><div class="sl">${mix.map(([t,n])=>`<em style="--t:var(${TYPES[t][1]})">${TYPES[t][0]} <b style="display:inline;font-size:inherit">${n}</b></em>`).join("")}</div></div>`;
   box.innerHTML=html;box.querySelectorAll("b[data-k]").forEach(b=>{const k=+b.dataset.k;b.dataset.v=prev[k]||0;b.textContent=prev[k]||0;cnt(b,C[k][1]);prev[k]=C[k][1]});
  }
- const r0=render;render=function(){r0.apply(this,arguments);try{dash()}catch(e){}if(document.body.classList.contains("tv")&&typeof fit==="function")try{fitC=null;fit()}catch(e){}};
+ const r0=render;render=function(){r0.apply(this,arguments);try{dash()}catch(e){}if(document.body.classList.contains("tv")&&typeof fit==="function")try{fit()}catch(e){}};
  render();
 })();
 </script>
@@ -361,8 +361,8 @@ render();tick();boot();
 /* v11b: vigia o tamanho real da janela e reajusta sozinho (TVs avisam o tamanho tarde ou nem avisam) */
 (function(){if(!document.body.classList.contains("tv"))return;
  const key=()=>[innerWidth,innerHeight,document.documentElement.clientWidth,document.documentElement.clientHeight,window.visualViewport?Math.round(visualViewport.width)+"x"+Math.round(visualViewport.height):0].join("|");
- let k=key();const refit=()=>{try{fitC=null;fit()}catch(e){}};
- setInterval(()=>{const n=key();if(n!==k){k=n;refit();setTimeout(refit,400);setTimeout(refit,1500)}},1000);
+ let k=key();const refit=()=>{try{fit()}catch(e){}};
+ setInterval(()=>{const n=key();if(n!==k){k=n;fitC=null;refit();setTimeout(()=>{fitC=null;refit()},400);setTimeout(()=>{fitC=null;refit()},1500)}},1000);
  setInterval(refit,30000);
  ["fullscreenchange","webkitfullscreenchange","orientationchange","pageshow","focus"].forEach(e=>addEventListener(e,()=>{setTimeout(refit,300);setTimeout(refit,1500)}));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(refit,300)});
