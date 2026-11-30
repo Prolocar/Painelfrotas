@@ -162,13 +162,15 @@ body.tv main .chip.na small.imp,body.tv main .chip.mir small.imp{font-size:.8em}
 body.tv main .chip.na small.rs,body.tv main .chip.mir small.rs{font-size:.92em}
 body.tv main .chip.na small.dt,body.tv main .chip.mir small.dt{font-size:.8em}
 body.tv main .chip.na small.tk,body.tv main .chip.mir small.tk{font-size:.9em}
+body.tv.dense main .chip small.rs,body.tv.dense main .chip small.dt,body.tv.dense main .chip small.tk,body.tv.dense main .chip small.aw{display:none}
+body.tv main .chip,body.tv main .chip.cor,body.tv main .chip.na,body.tv main .chip.mir{border-width:.07em!important;border-left-width:.4em!important;border-radius:.4em!important}
 </style></head><body>
 <script>if(new URLSearchParams(location.search).get("tv")==="1")document.body.classList.add("tv")</script>
 <header><h1>Programação de Equipamentos</h1><div class="clock" id="clock"></div><div class="clock" id="ver" style="font-size:11px;opacity:.55">versão 7 · 09/10</div><div class="kpis" id="kpis"></div></header>
 <div class="bar"><input id="q" placeholder="Buscar frota…"><button class="pri" id="add">+ Nova frota</button><button id="rl">Resetar disposição</button><button id="tvb">Modo TV</button><button id="exp">Exportar backup</button><div class="leg" id="leg"></div></div>
 <main id="board"></main><div id="fsh">Toque / pressione OK para tela cheia</div>
 <div class="foot" id="st">Conectando…</div>
-<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 11 · 30/11</div>
+<div class="cred">Desenvolvido por Rondcley Castro l 027 99987-9078 · versão 12 · 30/11</div>
 <div class="mb" id="mb"><div class="md"><h2 id="mt">Frota</h2><div class="g">
 <label>Número da frota<input id="fc"></label><label>Tipo<select id="ft"><option value="guindaste">Guindaste</option><option value="ormig">Ormig</option><option value="guindauto">Guindauto</option><option value="empilhadeira">Empilhadeira</option><option value="cavalo">Cavalo</option></select></label>
 <label>Local<select id="fl"></select></label><label>Classificação<select id="fk"><option value="">Habitual</option><option value="R">Reserva</option><option value="E">Eventual</option></select></label>
@@ -286,16 +288,19 @@ function fit(){if(!document.body.classList.contains("tv"))return;
  const done=(R,fs)=>{m.style.setProperty("--vp","0em");fs*=.96;apply(R,fs);for(let k=0;k<30&&bad();k++){fs*=.97;apply(R,fs)}{let lo=0,hi=.75;const sv=v=>m.style.setProperty("--vp",v+"em");sv(hi);if(bad()){sv(0);for(let k=0;k<7;k++){const mid=(lo+hi)/2;sv(mid);bad()?hi=mid:lo=mid}sv(lo)}}$("mb").style.setProperty("--mfs",Math.min(40,Math.max(14,fs*1.1))+"px");return fs};
  m.style.setProperty("--vp","0em");const sig=m.innerHTML.length+"|"+VW+"x"+VH;
  if(fitC&&fitC.sig===sig)return done(fitC.R,fitC.fs);
- let best={R:999,fs:3};
- for(const R of [999]){/* 1 coluna por grupo: nunca divide em 2 blocos */
-  const nd=need(R),hi0=Math.min(cap,(avail-ovh.reduce((a,b)=>a+b,0))/nd.reduce((a,b)=>a+b,0)*.99);
-  if(hi0<=best.fs)continue;
-  apply(R,hi0);if(!bad()){best={R,fs:hi0};continue}
-  let lo=best.fs,hi=hi0;apply(R,lo);if(bad())continue;
-  for(let k=0;k<9;k++){const mid=(lo+hi)/2;apply(R,mid);bad()?hi=mid:lo=mid}
-  if(lo>best.fs)best={R,fs:lo}}
- /* v11: se nada coube (fs ficou no piso de 3px), varre de cima p/ baixo e nunca deixa a fonte minúscula */
- if(best.fs<=3){const R=999,nd=need(R),h0=Math.min(cap,Math.max(8,(avail-ovh.reduce((a,b)=>a+b,0))/nd.reduce((a,b)=>a+b,0)*.99));let f=h0,ok=0;for(let k=0;k<25;k++){apply(R,f);if(!bad()){ok=1;break}f*=.92}best={R,fs:ok?f:Math.max(8,h0*.5)}}
+ const search=()=>{let best={R:999,fs:0};
+ /* v11b: desce a partir do maior tamanho (fonte minúscula deixa colunas estreitas e piora o encaixe, então bisseção a partir do piso falha) */
+ for(const R of [999,4,3,2]){/* 1 coluna por grupo; só divide em blocos se a fonte ficar pequena demais */ if(R<999&&best.fs>=9)break;
+  const nd=need(R),h0=Math.min(cap,(avail-ovh.reduce((a,b)=>a+b,0))/nd.reduce((a,b)=>a+b,0)*.99);if(!(h0>3))continue;
+  let f=h0,ok=false;for(let k=0;k<45&&f>3;k++){apply(R,f);if(!bad()){ok=true;break}f*=.93}
+  if(!ok)continue;
+  let lo=f,hi=Math.min(h0,f/.93);for(let k=0;k<7;k++){const mid=(lo+hi)/2;apply(R,mid);bad()?hi=mid:lo=mid}
+  if(lo>best.fs)best={R,fs:lo}}return best};
+ document.body.classList.remove('dense');let best=search();
+ /* v11c: tela lotada → modo compacto (esconde motivo/datas dos cards, mantém o selo de impacto) e tenta de novo */
+ m.classList.remove('dense');document.body.classList.remove('dense');
+ if(best.fs<9){document.body.classList.add('dense');const b2=search();if(b2.fs>best.fs+.5)best=b2;else document.body.classList.remove('dense')}
+ if(best.fs<=3){/* nada coube: usa o melhor esforço em vez de fonte minúscula */const R=2,nd=need(R),h0=Math.min(cap,Math.max(8,(avail-ovh.reduce((a,b)=>a+b,0))/nd.reduce((a,b)=>a+b,0)*.99));best={R,fs:Math.max(7,h0*.6)}}
  fitC={sig,R:best.R,fs:best.fs};done(best.R,best.fs)}
 const _r=render;render=function(){_r();fit()};
 addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitC=null;fit()});setTimeout(()=>{fitC=null;fit()},1500);$("tvb").onclick=()=>{location.search="?tv=1"};
